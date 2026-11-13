@@ -154,7 +154,7 @@ class Equip(commands.Cog):
                             description=f"Nivel {row['level']} | {get_rarity_label(getattr(item_obj, 'rarity', None))}",
 
 
-                            emoji="âš”ï¸" if item_type_id == 1 else "ðŸ›¡ï¸",
+                            emoji="⚔️" if item_type_id == 1 else "🛡️",
 
 
                         )

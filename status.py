@@ -14,7 +14,7 @@ async def initialize_status(bot):
                 "Desenvolvido por Sael[sael.py] 🧑‍💻",
                 f"Ping atual: {round(bot.latency * 1000)} ms 📶",
                 f"Cuidando de {sum(g.member_count or 0 for g in bot.guilds)} membros 👥",
-                f"Online em {len(bot.guilds)} selvas diferentes 🌍",
+                f"Online em {len(bot.guilds)} mundos diferentes 🌍",
                 f"Use /help ou {default_prefix}help ⚙️",
                 f"Tenho {prefix_count} comandos prefixados e {slash_count} slash commands 📚",
                 f"Veja seu herói com {default_prefix}menu 📋",

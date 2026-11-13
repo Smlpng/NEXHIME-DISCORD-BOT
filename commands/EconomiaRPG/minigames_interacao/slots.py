@@ -20,7 +20,7 @@ from commands.EconomiaRPG.utils.presentation import RPG_PRIMARY_COLOR
 
 
 
-SLOT_SYMBOLS = ["ðŸ’", "ðŸ‹", "ðŸ””", "ðŸ€", "ðŸ’Ž", "7ï¸âƒ£"]
+SLOT_SYMBOLS = ["🍒", "🍋", "🔔", "🍀", "💎", "7️⃣"]
 
 
 
@@ -50,11 +50,11 @@ def _calculate_multiplier(reels: list[str]) -> float:
 
 
 
-    if highest == 3 and top_symbol == "7ï¸âƒ£":
+    if highest == 3 and top_symbol == "7️⃣":
 
         return 8.0
 
-    if highest == 3 and top_symbol == "ðŸ’Ž":
+    if highest == 3 and top_symbol == "💎":
 
         return 5.5
 
@@ -62,7 +62,7 @@ def _calculate_multiplier(reels: list[str]) -> float:
 
         return 3.5
 
-    if highest == 2 and "7ï¸âƒ£" in counts:
+    if highest == 2 and "7️⃣" in counts:
 
         return 1.8
 
@@ -152,7 +152,7 @@ class Slots(commands.Cog):
 
 
 
-        embed = discord.Embed(title="ðŸŽ° Slots", color=RPG_PRIMARY_COLOR)
+        embed = discord.Embed(title="🎰 Slots", color=RPG_PRIMARY_COLOR)
 
         embed.description = " | ".join(reels)
 

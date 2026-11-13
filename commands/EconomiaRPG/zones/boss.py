@@ -63,7 +63,7 @@ class Boss(commands.Cog):
             msg = f"Você encontrou **{getattr(enemy, 'name', 'um boss')}** (nível {getattr(enemy, 'level', '?')}) e voltou em segurança."
 
         zone_name = resolve_zone_name(int(zone_id))
-        embed = discord.Embed(title="ðŸ‘‘ Boss", color=RPG_PRIMARY_COLOR)
+        embed = discord.Embed(title="👑 Boss", color=RPG_PRIMARY_COLOR)
         embed.add_field(name="Local", value=zone_name, inline=False)
         embed.add_field(name="Boss", value=f"**{getattr(enemy, 'name', 'Boss')}** (nível {getattr(enemy, 'level', '?')})", inline=False)
         embed.add_field(name="Recompensa", value=msg, inline=False)

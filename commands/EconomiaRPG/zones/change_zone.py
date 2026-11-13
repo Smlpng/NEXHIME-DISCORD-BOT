@@ -50,7 +50,7 @@ class ChangeZone(commands.Cog):
 
                 options = [
 
-                    SelectOption(value=1, label="Clareira dos Sussurros", emoji='ðŸ•ï¸')
+                    SelectOption(value=1, label="Clareira dos Sussurros", emoji='🏕️')
 
                 ]
 
@@ -62,11 +62,11 @@ class ChangeZone(commands.Cog):
 
                     if hero.level >= 20:
 
-                        options.append(SelectOption(value=3, label="Rio das Presas", emoji='ðŸŒ²'))
+                        options.append(SelectOption(value=3, label="Rio das Presas", emoji='🌲'))
 
                         if hero.level >= 25:
 
-                            options.append(SelectOption(value=4, label="Caverna do Eco Profundo", emoji='ðŸœï¸'))
+                            options.append(SelectOption(value=4, label="Caverna do Eco Profundo", emoji='🏜️'))
 
                             if hero.level >= 35:
 
@@ -74,19 +74,19 @@ class ChangeZone(commands.Cog):
 
                             else:
 
-                                options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 35", emoji='ðŸ”’'))
+                                options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 35", emoji='🔒'))
 
                         else:
 
-                            options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 25", emoji='ðŸ”’'))
+                            options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 25", emoji='🔒'))
 
                     else:
 
-                        options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 20", emoji='ðŸ”’'))
+                        options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 20", emoji='🔒'))
 
                 else:
 
-                    options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 10", emoji='ðŸ”’'))
+                    options.append(SelectOption(value=0, label="Uma nova zona sera liberada no nível 10", emoji='🔒'))
 
                     
 

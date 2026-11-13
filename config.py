@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "").strip().strip('"').strip("'")
-COMMAND_PREFIX = os.getenv("COMMAND_PREFIX", "!").strip().strip('"').strip("'")
+COMMAND_PREFIX = os.getenv("COMMAND_PREFIX", "n!").strip().strip('"').strip("'")
 MONGO_URI = os.getenv("MONGO_URI", "").strip().strip('"').strip("'")
 _raw_db_name = os.getenv("DB_NAME", "discord_bot_db").strip().strip('"').strip("'")
 

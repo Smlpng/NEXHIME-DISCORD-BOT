@@ -26,15 +26,15 @@ def _calculate_multiplier(cards: list[str]) -> float:
     highest = max(counts.values())
     top_symbol = max(counts, key=counts.get)
 
-    if highest == 6 and top_symbol == "ðŸ‘‘":
+    if highest == 6 and top_symbol == "👑":
         return 14.0
     if highest == 6:
         return 10.0
-    if highest == 5 and top_symbol == "ðŸ’Ž":
+    if highest == 5 and top_symbol == "💎":
         return 7.5
     if highest == 5:
         return 6.0
-    if highest == 4 and top_symbol == "ðŸ’Ž":
+    if highest == 4 and top_symbol == "💎":
         return 4.5
     if highest == 4:
         return 3.5

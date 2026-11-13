@@ -8,11 +8,11 @@ def get_help_embed(command_id: int):
 
         embed = Embed(title="✨ **Bem-vindo ao RPG 50** ✨", color=Color.blue())
 
-        embed.add_field(name="🛡️ **Sobre**", value="Entre no Reino dos Mil Galhos, uma terra inspirada em lendas símias onde tribos de macacos, reliquias de banana e templos nas copas disputam poder.\n**Sua jornada comeca agora: lute pelo bando e descubra os segredos da Coroa do Cacho.** ⚔️", inline=False)
+        embed.add_field(name="🛡️ **Sobre**", value="Entre no Reino de Valdora, uma terra de cidades antigas, caminhos selvagens e povos que disputam o poder das relíquias.\n**Sua jornada começa agora: proteja o reino e descubra os segredos da Coroa de Valdora.** ⚔️", inline=False)
 
         embed.add_field(name="📜 **Como usar**", value="👇 Selecione a categoria de comandos que desejá conhecer.\n**Combate** e um bom ponto de partida. 🗡️", inline=False)
 
-        embed.add_field(name="📖 **Historia**", value="Dizem que o antigo Imperio Símio caiu quando a Coroa do Cacho foi quebrada em varias reliquias. Agora, cada zona guarda um fragmento de poder, e so os guerreiros mais fortes do bando podem reunifica-los. 🍌", inline=False)
+        embed.add_field(name="📖 **História**", value="Dizem que o antigo Reino de Valdora caiu quando a Coroa Real se partiu em várias relíquias. Agora, cada zona guarda um fragmento de poder, e apenas os heróis mais corajosos podem reuni-los. 🏰", inline=False)
 
         embed.set_image(url="https://cdn.discordapp.com/attachments/474702643625984021/1272664340142489600/DALLE_2024-08-12_18.13.40_-_A_fantasy_RPG_style_image_of_a_hero_standing_on_a_mountain_seen_from_the_back_holding_a_sword_and_looking_out_towards_a_distant_castle._The_hero_has.webp?ex=66bbcc87&is=66ba7b07&hm=aa8882e4b47cb20fbadfbad4164037a80bb696bb77776d0e7fba77daaea715a7&")
 

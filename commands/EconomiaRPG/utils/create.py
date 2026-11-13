@@ -31,9 +31,9 @@ async def create_hero(inte):
     
     # Each class with their picture 
     class_images = {
-        "ðŸ§™â€â™‚ï¸ Mago": MagicDummy().image,
-        "ðŸ”ª Assassino": AssasinDummy().image,
-        "ðŸ›¡ï¸ Tanque": Tank().image
+        "🧙‍♂️ Mago": MagicDummy().image,
+        "🔪 Assassino": AssasinDummy().image,
+        "🛡️ Tanque": Tank().image
     }
     
     ensure_profile(inte.user.id)

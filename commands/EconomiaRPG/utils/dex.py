@@ -8,19 +8,19 @@ for i in range(AMOUNT_OF_ZONES):
     
 embed_titles = [[], # Extra list for 0 index
                 {
-                    "name": "**ðŸ•ï¸ Clareira dos Sussurros**"
+                    "name": "**🏕️ Clareira dos Sussurros**"
                 },
                 {
                     "name": "**🏚️ Ruínas Cobertas de Musgo**"
                 },
                 {
-                    "name": "**ðŸŒ² Rio das Presas**"
+                    "name": "**🌲 Rio das Presas**"
                 },
                 {
-                    "name": "**ðŸœï¸ Caverna do Eco Profundo**"
+                    "name": "**🏜️ Caverna do Eco Profundo**"
                 },
                 {
-                    "name": "**🐸 Ninho da Árvore-Mãe**"
+                    "name": "**🐸 Santuário das Raízes**"
                 },]
 
 
@@ -32,7 +32,7 @@ def get_seen_line(zone_id: int, user_id: int) -> str:
     enemies_list = ""
     seen = get_seen_by_zone(zone_id, user_id)
     for data in seen:
-        enemies_list += "ðŸŸ¢ " + data["name"] + "\n"
+        enemies_list += "🟢 " + data["name"] + "\n"
     dif = enemies_amount[zone_id]["amount"] - len(seen)
     if dif != 0:
         for _ in range(dif):

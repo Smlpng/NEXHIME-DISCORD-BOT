@@ -13,6 +13,13 @@ DEFAULT_TOMATO_AMOUNT = 100
 DEFAULT_FLOWER_BAG = "Bolsa de flores basica"
 DEFAULT_FLOWER_CAPACITY = 100
 DEFAULT_FLOWER_AMOUNT = 100
+HUMAN_ORIGINS = (
+	"Humano da Floresta",
+	"Humano das Montanhas",
+	"Humano do Deserto",
+	"Humano das Ruínas",
+	"Humano do Pântano",
+)
 
 HERO_FIELDS = [
 	"id",
@@ -49,30 +56,30 @@ ITEM_TYPE_NAME_BY_ID = {
 ITEM_TYPE_ID_BY_NAME = {name: item_id for item_id, name in ITEM_TYPE_NAME_BY_ID.items()}
 
 ENEMIES = [
-	{"id": 1, "name": "Totem do Bando", "zone": 0},
-	{"id": 2, "name": "Gosma de Banana", "zone": 2},
-	{"id": 3, "name": "Símio de Magma", "zone": 2},
-	{"id": 4, "name": "Macaco Ossudo", "zone": 2},
-	{"id": 5, "name": "Sagui Saqueador", "zone": 1},
-	{"id": 6, "name": "Mico Vigia", "zone": 1},
-	{"id": 7, "name": "Larva da Copa", "zone": 1},
-	{"id": 8, "name": "Sombra do Galho", "zone": 2},
-	{"id": 9, "name": "Rato do Celeiro de Banana", "zone": 2},
-	{"id": 10, "name": "Bugio de Presas", "zone": 3},
-	{"id": 11, "name": "Gorila Saqueador", "zone": 3},
-	{"id": 12, "name": "Urso das Bananeiras", "zone": 3},
+	{"id": 1, "name": "Guarda do Acampamento", "zone": 0},
+	{"id": 2, "name": "Gosma Dourada", "zone": 2},
+	{"id": 3, "name": "Guerreiro de Magma", "zone": 2},
+	{"id": 4, "name": "Esqueleto Guerreiro", "zone": 2},
+	{"id": 5, "name": "Saqueador da Floresta", "zone": 1},
+	{"id": 6, "name": "Sentinela da Floresta", "zone": 1},
+	{"id": 7, "name": "Larva Terrestre", "zone": 1},
+	{"id": 8, "name": "Espírito das Ruínas", "zone": 2},
+	{"id": 9, "name": "Rato do Celeiro", "zone": 2},
+	{"id": 10, "name": "Guerreiro das Presas", "zone": 3},
+	{"id": 11, "name": "Brutamontes Saqueador", "zone": 3},
+	{"id": 12, "name": "Urso da Floresta", "zone": 3},
 	{"id": 13, "name": "Jiboia do Cipó", "zone": 3},
 	{"id": 14, "name": "Ancestral Enfaixado", "zone": 4},
 	{"id": 15, "name": "Escorpiao da Casca", "zone": 4},
-	{"id": 16, "name": "Guardiao de Areia do Cacho", "zone": 4},
+	{"id": 16, "name": "Guardião das Dunas", "zone": 4},
 	{"id": 17, "name": "Catadores do Sol", "zone": 4},
-	{"id": 18, "name": "Sapo do Bananal Podre", "zone": 5},
-	{"id": 19, "name": "Rei do Poleiro de Banana", "zone": 1},
-	{"id": 20, "name": "Mutante do Pantano Símio", "zone": 5},
-	{"id": 21, "name": "Guardiao do Dossel", "zone": 3},
+	{"id": 18, "name": "Sapo do Pântano", "zone": 5},
+	{"id": 19, "name": "Falcão Real", "zone": 1},
+	{"id": 20, "name": "Mutante do Pântano", "zone": 5},
+	{"id": 21, "name": "Guardião do Pântano", "zone": 3},
 	{"id": 22, "name": "Ancestral das Dunas", "zone": 4},
-	{"id": 23, "name": "Soldados de Lama do Bando Caido", "zone": 5},
-	{"id": 24, "name": "Xama da Lua Banana", "zone": 5},
+	{"id": 23, "name": "Soldados de Lama Caídos", "zone": 5},
+	{"id": 24, "name": "Xamã Lunar", "zone": 5},
 ]
 ENEMIES_BY_ID = {enemy["id"]: enemy for enemy in ENEMIES}
 
@@ -179,6 +186,13 @@ def _normalize_state(state: dict | None) -> dict:
 			hero.setdefault("nex", 0)
 		hero.pop("gold", None)
 		hero.setdefault("race", None)
+		race = hero.get("race")
+		if isinstance(race, str) and race.strip():
+			race = race.strip()
+			hero["race"] = next(
+				(origin for origin in HUMAN_ORIGINS if origin.casefold() == race.casefold()),
+				"Humano",
+			)
 		hero.setdefault("tribe", None)
 		# Títulos (cosmético) — mantém compatibilidade com saves antigos.
 		if hero.get("titles") is None or not isinstance(hero.get("titles"), list):

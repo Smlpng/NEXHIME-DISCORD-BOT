@@ -18,7 +18,7 @@ class Advancements(commands.Cog):
         def create_bar(progress: int, total: int) -> str:
             percent = progress / total
             filled_length = int(40 * percent)
-            bar = 'â–ˆ' * filled_length + '-' * (40 - filled_length)
+            bar = '█' * filled_length + '-' * (40 - filled_length)
             
             return f'`[{bar}]`'
         

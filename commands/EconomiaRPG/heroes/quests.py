@@ -36,7 +36,7 @@ QUESTS = {
         "rewards": {"nex": 40, "iron": 2},
     },
     "mercador_do_bando": {
-        "name": "Mercador do Bando",
+        "name": "Mercador do Reino",
         "description": "Gaste 200 nex com o seu herói.",
         "type": "nex_spent",
         "goal": 200,

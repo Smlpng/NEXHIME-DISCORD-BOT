@@ -76,7 +76,7 @@ class Rank(commands.Cog):
 
         lines = []
 
-        medals = {1: "ðŸ¥‡", 2: "ðŸ¥ˆ", 3: "ðŸ¥‰"}
+        medals = {1: "🥇", 2: "🥈", 3: "🥉"}
 
         for index, row in enumerate(leaderboard, start=1):
 

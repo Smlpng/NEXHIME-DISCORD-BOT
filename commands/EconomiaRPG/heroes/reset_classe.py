@@ -33,7 +33,7 @@ class ResetClasse(commands.Cog):
                 )
 
         clear_active_hero_class(inte.user.id)
-        embed = discord.Embed(title="ðŸ”„ Classe resetada", color=RPG_PRIMARY_COLOR)
+        embed = discord.Embed(title="🔄 Classe resetada", color=RPG_PRIMARY_COLOR)
         embed.description = (
             f"Sua classe foi removida.\n"
             f"Use `escolher_classe` para escolher novamente."
