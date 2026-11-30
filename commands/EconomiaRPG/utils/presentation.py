@@ -43,10 +43,10 @@ ITEM_TYPE_LABELS = {
 ITEM_TYPE_EMOJIS = {
 
 
-    1: "âš”ï¸",
+    1: "⚔️",
 
 
-    2: "ðŸ›¡ï¸",
+    2: "🛡️",
 
 
 }
@@ -121,7 +121,7 @@ def build_progress_bar(current: int, total: int, size: int = 10) -> str:
     filled = round(size * progress)
 
 
-    return "â–ˆ" * filled + "â–‘" * (size - filled)
+    return "█" * filled + "░" * (size - filled)
 
 
 
@@ -202,7 +202,7 @@ def get_item_type_label(item_type_id: int) -> str:
 def get_item_type_emoji(item_type_id: int) -> str:
 
 
-    return ITEM_TYPE_EMOJIS.get(item_type_id, "ðŸŽ’")
+    return ITEM_TYPE_EMOJIS.get(item_type_id, "🎒")
 
 
 

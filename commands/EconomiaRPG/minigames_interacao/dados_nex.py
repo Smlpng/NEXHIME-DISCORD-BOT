@@ -59,7 +59,7 @@ class DadosNex(commands.Cog):
             result_text = "O dealer venceu a rodada e ficou com sua aposta."
 
         updated_hero = get_active_hero(inte.user.id)
-        embed = discord.Embed(title="ðŸŽ² Duelo de Dados", color=RPG_PRIMARY_COLOR)
+        embed = discord.Embed(title="🎲 Duelo de Dados", color=RPG_PRIMARY_COLOR)
         embed.add_field(name="Seu dado", value=str(player_roll), inline=True)
         embed.add_field(name="Dealer", value=str(dealer_roll), inline=True)
         embed.add_field(name="Carteira", value=f"{_format_nex(updated_hero['nex'])} nex", inline=True)

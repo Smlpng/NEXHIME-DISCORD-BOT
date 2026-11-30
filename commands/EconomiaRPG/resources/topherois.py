@@ -32,7 +32,7 @@ class TopHerois(commands.Cog):
         if not rows:
             return await inte.response.send_message("Ainda não ha heróis suficientes para montar o ranking.")
 
-        medals = {1: "ðŸ¥‡", 2: "ðŸ¥ˆ", 3: "ðŸ¥‰"}
+        medals = {1: "🥇", 2: "🥈", 3: "🥉"}
         lines = []
         for index, row in enumerate(rows, start=1):
             name = await self._resolve_name(row["user_id"], inte.guild)

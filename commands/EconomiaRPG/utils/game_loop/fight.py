@@ -21,18 +21,18 @@ class NewFight():
         
         def create_combat_embed(description="Escolha sua acao:"):
 
-            embed = Embed(title="âš”ï¸ COMBAT! âš”ï¸", description=description, color=0x3498db)
+            embed = Embed(title="⚔️ COMBAT! ⚔️", description=description, color=0x3498db)
             embed.set_image(url=enemy.image)
 
             # User stats
             embed.add_field(name=f"{self.username}",
-                            value=f"**NIVEL:** ðŸ“ˆ {user.level}\n**HP:** â¤ï¸ {user.hp}\n**Mana:** ðŸ”® {user.mana}",
+                            value=f"**NIVEL:** 📈 {user.level}\n**HP:** ❤️ {user.hp}\n**Mana:** 🔮 {user.mana}",
                             inline=True)
             embed.set_thumbnail(url=user.image)
 
             # Enmy stats
             embed.add_field(name=f"{enemy.name}",
-                            value=f"**NIVEL:** ðŸ“ˆ {enemy.level}\n**HP:** â¤ï¸ {enemy.hp}\n**Mana:** ðŸ”® {enemy.mana}",
+                            value=f"**NIVEL:** 📈 {enemy.level}\n**HP:** ❤️ {enemy.hp}\n**Mana:** 🔮 {enemy.mana}",
                             inline=True)
 
 
@@ -208,18 +208,18 @@ class NewFight():
             
             
         def create_combat_embed(userx, description="Escolha sua acao:"):
-            embed = Embed(title="âš”ï¸ COMBAT! âš”ï¸", description=description, color=0x3498db)
+            embed = Embed(title="⚔️ COMBAT! ⚔️", description=description, color=0x3498db)
             embed.set_image(url=enemy.image)
 
             for i, user in enumerate(users_data):
                 if i == self.turn:
-                    turn = "âž¡ï¸ "
+                    turn = "➡️ "
                 else:
                     turn = ""
                 # User stats
                 user = user[1]
                 embed.add_field(name=f"{turn}{user.name}",
-                                value=f"**NIVEL:** ðŸ“ˆ {user.level}\n**HP:** â¤ï¸ {user.hp}\n**Mana:** ðŸ”® {user.mana}",
+                                value=f"**NIVEL:** 📈 {user.level}\n**HP:** ❤️ {user.hp}\n**Mana:** 🔮 {user.mana}",
                                 inline=True)
 
             embed.set_thumbnail(url=userx.image)
@@ -227,7 +227,7 @@ class NewFight():
 
             # Enmy stats
             embed.add_field(name=f"{enemy.name}",
-                            value=f"**NIVEL:** ðŸ“ˆ {enemy.level}\n**HP:** â¤ï¸ {enemy.hp}\n**Mana:** ðŸ”® {enemy.mana}",
+                            value=f"**NIVEL:** 📈 {enemy.level}\n**HP:** ❤️ {enemy.hp}\n**Mana:** 🔮 {enemy.mana}",
                             inline=True)
             
             return embed
@@ -281,7 +281,7 @@ class NewFight():
                     description += bonus.drop(self.inte.user.id, name=self.username)
             elif not self.winner:
                 description = "A dungeon falhou."
-            await message.edit(embed = Embed(title="âš”ï¸ COMBAT! âš”ï¸", description=description, color=0x3498db))
+            await message.edit(embed = Embed(title="⚔️ COMBAT! ⚔️", description=description, color=0x3498db))
             return
         enemy = enemys.pop()
         self.view = View()
@@ -302,7 +302,7 @@ class NewFight():
                         description +="\n"+ bonus.drop(user[0], name=user[1].name)
             elif not self.winner:
                 description = "A dungeon falhou."
-            await message.edit(embed = Embed(title="âš”ï¸ COMBAT! âš”ï¸", description=description, color=0x3498db))
+            await message.edit(embed = Embed(title="⚔️ COMBAT! ⚔️", description=description, color=0x3498db))
             return
         
         enemy = enemys.pop()
@@ -362,28 +362,28 @@ class NewFight():
             
             
         def create_combat_embed(userx, enemyx, description="Escolha sua acao:"):
-            embed = Embed(title="âš”ï¸ COMBAT! âš”ï¸", description=description, color=0x3498db)
+            embed = Embed(title="⚔️ COMBAT! ⚔️", description=description, color=0x3498db)
             user = users_data[0][1]
             enemy = users_data[1][1]
             if self.turn_id == 0:
-                user_turn = "âž¡ï¸ "
+                user_turn = "➡️ "
                 enemy_turn = ""
                 embed.set_thumbnail(url=user.image)
                 embed.set_image(url=enemy.image)
             else:
                 user_turn = ""
-                enemy_turn = "âž¡ï¸ "
+                enemy_turn = "➡️ "
                 embed.set_thumbnail(url=enemy.image)
                 embed.set_image(url=user.image)
 
             # User stats
             embed.add_field(name=f"{user_turn}{user.name}",
-                            value=f"**NIVEL:** ðŸ“ˆ {user.level}\n**HP:** â¤ï¸ {user.hp}\n**Mana:** ðŸ”® {user.mana}",
+                            value=f"**NIVEL:** 📈 {user.level}\n**HP:** ❤️ {user.hp}\n**Mana:** 🔮 {user.mana}",
                             inline=True)
 
             # Enmy stats
             embed.add_field(name=f"{enemy_turn}{enemy.name}",
-                            value=f"**NIVEL:** ðŸ“ˆ {enemy.level}\n**HP:** â¤ï¸ {enemy.hp}\n**Mana:** ðŸ”® {enemy.mana}",
+                            value=f"**NIVEL:** 📈 {enemy.level}\n**HP:** ❤️ {enemy.hp}\n**Mana:** 🔮 {enemy.mana}",
                             inline=True)
 
 

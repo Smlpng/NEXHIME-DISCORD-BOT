@@ -5,7 +5,7 @@ from commands.EconomiaRPG.characters.loot import Loot
 from commands.EconomiaRPG.utils.decorators import mana_ability
 
         
-class EnemyTotemDoBando(BaseHero):
+class EnemyGuardaDoAcampamento(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=40,
@@ -16,12 +16,12 @@ class EnemyTotemDoBando(BaseHero):
             mana=100,
             **kwargs
         )
-        self.name = "Totem do Bando"
+        self.name = "Guarda do Acampamento"
         self.image = "https://cdn.discordapp.com/attachments/474702643625984021/1248370223644672050/tplImg448cf06ed22b4c25bee83fed318624bd.jpg?ex=6665651e&is=6664139e&hm=9c4481d293279c988d33a3aa998d8559d3f02635059da297b03a37b86353155f&"
         self.id = 1
         
         self.ability = {
-            "name" : "teste",
+            "name" : "Golpe de treinamento",
             "cost" : 10,
             "func" : self.special_attack
         }
@@ -41,7 +41,7 @@ class EnemyTotemDoBando(BaseHero):
         return self.do_magic(enemy, 20)
     
         
-class EnemyGosmaDeBanana(BaseHero):
+class EnemyGosmaDourada(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
            hp=20,
@@ -52,7 +52,7 @@ class EnemyGosmaDeBanana(BaseHero):
            mana=10,
            **kwargs
         )
-        self.name = 'Gosma de Banana'
+        self.name = 'Gosma Dourada'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1248374929783521280/13712f15-7631-468d-a5cb-4d55d4cddfdc.jpeg?ex=66729880&is=66714700&hm=bb6b4be5d85aae3ed91c6728e488b1f0114acdf310217859fb34e29f3d39888e&'
         self.id = 2
 
@@ -77,7 +77,7 @@ class EnemyGosmaDeBanana(BaseHero):
     def special_attack(self, enemy):
         return self.do_magic(enemy, 30)
         
-class EnemySimioDeMagma(BaseHero):
+class EnemyGuerreiroDeMagma(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=50,
@@ -88,12 +88,12 @@ class EnemySimioDeMagma(BaseHero):
             mana=50,
             **kwargs
         )
-        self.name = 'Símio de Magma'
+        self.name = 'Guerreiro de Magma'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1255177713472508035/fire_dragon.jpeg?ex=667c2ed6&is=667add56&hm=c0d22dfa4d431f5bf6c93f14d1b6c125e82b7cb964638390605d4b6468135bb4&'
         self.id = 3
 
         self.ability = {
-            "name" : "Sopro infernal",
+            "name" : "Impacto de magma",
             "cost" : 25,
             "func" : self.special_attack
         }
@@ -119,7 +119,7 @@ class EnemySimioDeMagma(BaseHero):
         message += f"\n{enemy.name} perdeu 10 de mana"
         return message
         
-class EnemyMacacoOssudo(BaseHero):
+class EnemyEsqueletoGuerreiro(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=30,
@@ -130,7 +130,7 @@ class EnemyMacacoOssudo(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Macaco Ossudo'
+        self.name = 'Esqueleto Guerreiro'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1256033175818473472/skeleton.jpeg?ex=667f4b8d&is=667dfa0d&hm=1f4f3dc7de924fb5ff26856001a5d51aa3a03256fdbe7e7adced7cc961f9f862&'
         self.id = 4
 
@@ -161,7 +161,7 @@ class EnemyMacacoOssudo(BaseHero):
             self.hp += amount
         return f"{self.name} recuperou {amount} de HP"
         
-class EnemySaguiSaqueador(BaseHero):
+class EnemySaqueadorDaFloresta(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=10,
@@ -172,12 +172,12 @@ class EnemySaguiSaqueador(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Sagui Saqueador'
+        self.name = 'Saqueador da Floresta'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1265311340176736257/DALLE_2024-07-23_11.15.25_-_A_fantasy_RPG_style_image_of_a_goblin_in_a_fighting_stance_standing_in_a_medieval_training_field._The_goblin_has_green_skin_pointy_ears_and_is_wear.webp?ex=66a10c83&is=669fbb03&hm=070ea131dda78975751ae19bcd053eba7956e3963b522bc23578c6d3102ab960&'
         self.id = 5
 
         self.ability = {
-            "name" : "Mordida",
+            "name" : "Golpe furtivo",
             "cost" : 10,
             "func" : self.special_attack
         }
@@ -198,7 +198,7 @@ class EnemySaguiSaqueador(BaseHero):
         return self.do_attack(enemy, power=20)
     
     
-class EnemyMicoVigia(BaseHero):
+class EnemySentinelaDaFloresta(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=15,
@@ -209,12 +209,12 @@ class EnemyMicoVigia(BaseHero):
             mana=5,
             **kwargs
         )
-        self.name = 'Mico Vigia'
+        self.name = 'Sentinela da Floresta'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1265316305914036225/DALLE_2024-07-23_11.35.10_-_A_fantasy_RPG_style_image_of_a_crow_perched_on_a_wooden_post._The_crow_has_glossy_black_feathers_a_sharp_beak_and_piercing_eyes_with_a_semi-realist.webp?ex=66a11123&is=669fbfa3&hm=ee543d69c19e97c5912237c13172f333e19964edbc5ca7d50b09dfa93ac4171f&'
         self.id = 6
         
         self.ability = {
-            "name" : "Grito",
+            "name" : "Alerta de sentinela",
             "cost" : 5,
             "func" : self.special_attack
         }
@@ -235,7 +235,7 @@ class EnemyMicoVigia(BaseHero):
         return self.do_attack(enemy, power=15)
     
     
-class EnemyLarvaDaCopa(BaseHero):
+class EnemyLarvaTerrestre(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=5,
@@ -246,7 +246,7 @@ class EnemyLarvaDaCopa(BaseHero):
             mana=5,
             **kwargs
         )
-        self.name = 'Larva da Copa'
+        self.name = 'Larva Terrestre'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1265318463317086342/DALLE_2024-07-23_11.43.45_-_A_fantasy_RPG_style_image_of_a_worm_on_the_ground._The_worm_has_a_slightly_segmented_body_earthy_colors_and_a_subtle_sheen_with_a_semi-realistic_ap.webp?ex=66a11326&is=669fc1a6&hm=46f9be4583f93f9797e8b71306649b90a5d5f6975e48b8ca4f05bad831cb4535&'
         self.id = 7
         
@@ -272,7 +272,7 @@ class EnemyLarvaDaCopa(BaseHero):
         return self.do_attack(enemy, power=15)
     
     
-class EnemySombraDoGalho(BaseHero):
+class EnemyEspiritoDasRuinas(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=15,
@@ -283,7 +283,7 @@ class EnemySombraDoGalho(BaseHero):
             mana=40,
             **kwargs
         )
-        self.name = 'Sombra do Galho'
+        self.name = 'Espírito das Ruínas'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1265671051803885669/DALLE_2024-07-24_11.04.41_-_A_fantasy_RPG_style_image_of_a_ghost_in_a_medieval_dungeon._The_ghost_has_a_translucent_ethereal_appearance_with_a_faint_blue_glow_and_an_eerie_expr.webp?ex=66a25b85&is=66a10a05&hm=375903be12e4245ce0a32bce5480ede52125c5d36c108d1cc3f43aa14bf0020f&'
         self.id = 8
 
@@ -309,7 +309,7 @@ class EnemySombraDoGalho(BaseHero):
         return self.do_magic(enemy, power=20)
         
         
-class EnemyRatoDoCeleiroDeBanana(BaseHero):
+class EnemyRatoDoCeleiro(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=25,
@@ -320,7 +320,7 @@ class EnemyRatoDoCeleiroDeBanana(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Rato do Celeiro de Banana'
+        self.name = 'Rato do Celeiro'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1265674069462880326/DALLE_2024-07-24_11.16.47_-_A_fantasy_RPG_style_image_of_a_giant_rat_in_a_medieval_dungeon._The_rat_has_dark_fur_sharp_teeth_and_red_eyes_with_a_semi-realistic_appearance_that.webp?ex=66a25e55&is=66a10cd5&hm=cbf3649a0c2ebefad80495b18dd8409a09fff322c806f934d7b799f80f08d31e&'
         self.id = 9
         
@@ -346,7 +346,7 @@ class EnemyRatoDoCeleiroDeBanana(BaseHero):
         return self.do_attack(enemy, power=15)
        
 
-class EnemyBugioDePresas(BaseHero):
+class EnemyGuerreiroDasPresas(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=15,
@@ -357,12 +357,12 @@ class EnemyBugioDePresas(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Bugio de Presas'
+        self.name = 'Guerreiro das Presas'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1266042518877900871/DALLE_2024-07-25_11.40.47_-_A_fantasy_RPG_style_image_of_a_wolf_in_a_forest._The_wolf_has_a_semi-realistic_appearance_with_fur_details_sharp_eyes_and_a_powerful_stance_but_not.webp?ex=66a3b57a&is=66a263fa&hm=998095c407c5a4a28f8dac20571c29655b0a97fb79a490bc99bf9a6e0bc9a049&'
         self.id = 10
         
         self.ability = {
-            "name" : "Rugido",
+            "name" : "Grito de guerra",
             "cost" : 10,
             "func" : self.special_attack
         }
@@ -389,7 +389,7 @@ class EnemyBugioDePresas(BaseHero):
         return f"a defesa de {enemy.name} foi reduzida em {reduced}"
         
         
-class EnemyGorilaSaqueador(BaseHero):
+class EnemyBrutamontesSaqueador(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=35,
@@ -400,7 +400,7 @@ class EnemyGorilaSaqueador(BaseHero):
             mana=20,
             **kwargs
         )
-        self.name = 'Gorila Saqueador'
+        self.name = 'Brutamontes Saqueador'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1266047261993865357/DALLE_2024-07-25_11.59.43_-_A_fantasy_RPG_style_image_of_a_giant_goblin_in_a_forest._The_goblin_has_green_skin_pointy_ears_and_is_wearing_simple_ragged_clothing._It_has_a_semi.webp?ex=66a3b9e5&is=66a26865&hm=312662606ae1d4d45e84141b36da00a6dd02df3310f0333a4983872b7b790959&'
         self.id = 11
         
@@ -426,7 +426,7 @@ class EnemyGorilaSaqueador(BaseHero):
         return self.do_attack(enemy, power=20)
     
     
-class EnemyUrsoDasBananeiras(BaseHero):
+class EnemyUrsoDaFloresta(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=20,
@@ -437,7 +437,7 @@ class EnemyUrsoDasBananeiras(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Urso das Bananeiras'
+        self.name = 'Urso da Floresta'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1266048696005562423/DALLE_2024-07-25_12.05.25_-_A_fantasy_RPG_style_image_of_a_bear_in_a_forest._The_bear_has_a_semi-realistic_appearance_with_fur_details_and_a_strong_powerful_stance_but_not_over.webp?ex=66a3bb3b&is=66a269bb&hm=aaab02c160670ef2f47bc96963bc1e3b98a0c10ccfefb4b0a0c616935d6eed98&'
         self.id = 12
         
@@ -580,7 +580,7 @@ class EnemyEscorpiaoDaCasca(BaseHero):
         return self.do_attack(enemy, power=30)
     
     
-class EnemyGuardiaoDeAreiaDoCacho(BaseHero):
+class EnemyGuardiaoDasDunas(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=50,
@@ -591,7 +591,7 @@ class EnemyGuardiaoDeAreiaDoCacho(BaseHero):
             mana=20,
             **kwargs
         )
-        self.name = 'Guardiao de Areia do Cacho'
+        self.name = 'Guardião das Dunas'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1267493041858547813/DALLE_2024-07-29_11.44.09_-_A_fantasy_RPG_style_image_of_a_sand_golem_in_a_desert._The_golem_has_a_semi-realistic_appearance_with_a_body_made_of_sand_and_rock_with_glowing_eyes_.webp?ex=66a8fc62&is=66a7aae2&hm=999eebfe24423072d1829241da65817004736e687d60bb82d8c82549327dd9b7&'
         self.id = 16
         
@@ -654,7 +654,7 @@ class EnemyCatadoresDoSol(BaseHero):
         return self.do_attack(enemy, power=30)
     
     
-class EnemySapoDoBananalPodre(BaseHero):
+class EnemySapoDoPantano(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=25,
@@ -665,7 +665,7 @@ class EnemySapoDoBananalPodre(BaseHero):
             mana=20,
             **kwargs
         )
-        self.name = 'Sapo do Bananal Podre'
+        self.name = 'Sapo do Pântano'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1268562912247808102/DALLE_2024-08-01_10.35.59_-_A_fantasy_RPG_style_image_of_a_giant_frog_in_a_swamp._The_frog_has_a_semi-realistic_appearance_with_warty_skin_large_eyes_and_a_powerful_stance_but_1.webp?ex=66ace0c7&is=66ab8f47&hm=6eb7ba9907e1333db2900117b53dfa49c0c68a2854002fffb282664c0fc8f545&'
         self.id = 18
         
@@ -691,7 +691,7 @@ class EnemySapoDoBananalPodre(BaseHero):
         return self.do_magic(enemy, power=25)
     
     
-class EnemyReiDoPoleiroDeBanana(BaseHero):
+class EnemyFalcaoReal(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=40,
@@ -702,7 +702,7 @@ class EnemyReiDoPoleiroDeBanana(BaseHero):
             mana=30,
             **kwargs
         )
-        self.name = 'Rei do Poleiro de Banana'
+        self.name = 'Falcão Real'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1270861381377196122/DALLE_2024-08-07_18.49.16_-_A_fantasy_RPG_style_image_of_a_majestic_and_aggressive_falcon_wearing_a_crown_in_an_attack_pose_in_a_medieval_training_field._The_falcon_has_a_semi-r.webp?ex=66b53d64&is=66b3ebe4&hm=66d0931e2ae968f944a4c8096103b240b5c1eed8c1a6c25bbd83227686175a42&'
         self.id = 19
         
@@ -728,7 +728,7 @@ class EnemyReiDoPoleiroDeBanana(BaseHero):
         return self.do_attack(enemy, power=25)
 
 
-class EnemyMutanteDoPantanoSimio(BaseHero):
+class EnemyMutanteDoPantano(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=20,
@@ -739,12 +739,12 @@ class EnemyMutanteDoPantanoSimio(BaseHero):
             mana=20,
             **kwargs
         )
-        self.name = 'Mutante do Pantano Símio'
+        self.name = 'Mutante do Pântano'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1274507494021926922/DALLE_2024-08-17_20.17.35_-_A_fantasy_RPG_style_image_of_a_mutant_creature_in_a_swamp._The_mutant_has_a_semi-realistic_appearance_with_twisted_limbs_deformed_features_and_a_men.webp?ex=66c28119&is=66c12f99&hm=586a77227c104e6f4259343fe7bd5be92c3d1c0827f5a9fa0e5654d26d298467&'
         self.id = 20
         
         self.ability = {
-            "name" : "Mordida acida",
+            "name" : "Ataque ácido",
             "cost" : 10,
             "func" : self.special_attack
         }
@@ -765,7 +765,7 @@ class EnemyMutanteDoPantanoSimio(BaseHero):
         return self.do_magic(enemy, power=15)
             
         
-class EnemyGuardiaoDoDossel(BaseHero):
+class EnemyGuardiaoDoPantano(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=40,
@@ -776,7 +776,7 @@ class EnemyGuardiaoDoDossel(BaseHero):
             mana=20,
             **kwargs
         )
-        self.name = 'Guardiao do Dossel'
+        self.name = 'Guardião do Pântano'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1274496898652307456/DALLE_2024-08-17_19.35.31_-_A_fantasy_RPG_style_image_of_the_Forest_Guardian_a_colossal_ancient_spirit_that_protects_the_heart_of_the_forest._The_Guardian_appears_as_a_giant_tre.webp?ex=66c2773b&is=66c125bb&hm=55b134ff10042c0206f142c3ad37bd6797bdd052e31bed78e969c17e44c9a67c&'
         self.id = 21
         
@@ -839,7 +839,7 @@ class EnemyAncestralDasDunas(BaseHero):
         return self.do_magic(enemy, power=20)
     
     
-class EnemySoldadoDeLamaDoBandoCaido(BaseHero):
+class EnemySoldadosDeLamaCaidos(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=25,
@@ -850,7 +850,7 @@ class EnemySoldadoDeLamaDoBandoCaido(BaseHero):
             mana=10,
             **kwargs
         )
-        self.name = 'Soldados de Lama do Bando Caido'
+        self.name = 'Soldados de Lama Caídos'
         self.image = 'https://cdn.discordapp.com/attachments/474702643625984021/1274510561773748345/DALLE_2024-08-17_20.29.51_-_A_fantasy_RPG_style_image_of_Mudmen_humanoid_creatures_made_of_mud_and_swamp_vegetation._The_Mudmen_have_semi-realistic_appearances_with_bodies_compo.webp?ex=66c283f5&is=66c13275&hm=c9fda5950afee518b56976b2875e4eb996e0cdc4f7c32b2b7f962ed2db3c1be9&'
         self.id = 23
         
@@ -876,7 +876,7 @@ class EnemySoldadoDeLamaDoBandoCaido(BaseHero):
         return self.do_magic(enemy, power=15)
     
     
-class EnemyXamaDaLuaBanana(BaseHero):
+class EnemyXamaLunar(BaseHero):
     def __init__(self, **kwargs):
         super().__init__(
             hp=40,
@@ -887,7 +887,7 @@ class EnemyXamaDaLuaBanana(BaseHero):
             mana=30,
             **kwargs
         )
-        self.name = 'Xama da Lua Banana'
+        self.name = 'Xamã Lunar'
         self.image = ''
         self.id = 24
         
@@ -914,28 +914,28 @@ class EnemyXamaDaLuaBanana(BaseHero):
     
         
 enemy_dict = {
-    1 : EnemyTotemDoBando,
-    2 : EnemyGosmaDeBanana,
-    3 : EnemySimioDeMagma,
-    4 : EnemyMacacoOssudo,
-    5 : EnemySaguiSaqueador,
-    6 : EnemyMicoVigia,
-    7 : EnemyLarvaDaCopa,
-    8 : EnemySombraDoGalho,
-    9 : EnemyRatoDoCeleiroDeBanana,
-    10 : EnemyBugioDePresas,
-    11 : EnemyGorilaSaqueador,
-    12 : EnemyUrsoDasBananeiras,
+    1 : EnemyGuardaDoAcampamento,
+    2 : EnemyGosmaDourada,
+    3 : EnemyGuerreiroDeMagma,
+    4 : EnemyEsqueletoGuerreiro,
+    5 : EnemySaqueadorDaFloresta,
+    6 : EnemySentinelaDaFloresta,
+    7 : EnemyLarvaTerrestre,
+    8 : EnemyEspiritoDasRuinas,
+    9 : EnemyRatoDoCeleiro,
+    10 : EnemyGuerreiroDasPresas,
+    11 : EnemyBrutamontesSaqueador,
+    12 : EnemyUrsoDaFloresta,
     13 : EnemyJiboiaDoCipo,
     14 : EnemyAncestralEnfaixado,
     15 : EnemyEscorpiaoDaCasca,
-    16 : EnemyGuardiaoDeAreiaDoCacho,
+    16 : EnemyGuardiaoDasDunas,
     17 : EnemyCatadoresDoSol,
-    18 : EnemySapoDoBananalPodre,
-    19 : EnemyReiDoPoleiroDeBanana,
-    20 : EnemyMutanteDoPantanoSimio,
-    21 : EnemyGuardiaoDoDossel,
+    18 : EnemySapoDoPantano,
+    19 : EnemyFalcaoReal,
+    20 : EnemyMutanteDoPantano,
+    21 : EnemyGuardiaoDoPantano,
     22 : EnemyAncestralDasDunas,
-    23 : EnemySoldadoDeLamaDoBandoCaido,
-    24 : EnemyXamaDaLuaBanana
+    23 : EnemySoldadosDeLamaCaidos,
+    24 : EnemyXamaLunar
 }

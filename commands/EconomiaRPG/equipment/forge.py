@@ -42,15 +42,15 @@ class Forge(commands.Cog):
     
         embed.add_field(name=name, value=f"Nivel: {item['level']}", inline=False)
         embed.add_field(name="Custo", value="", inline=False)
-        embed.add_field(name="Nex ðŸ’°", value=cost[0], inline=True)
-        embed.add_field(name="Madeira ðŸŒ²", value=cost[1], inline=True)
-        embed.add_field(name="Ferro â›ï¸", value=cost[2], inline=True)
-        embed.add_field(name="Runas ðŸ§¿", value=cost[3], inline=True)
+        embed.add_field(name="Nex 💰", value=cost[0], inline=True)
+        embed.add_field(name="Madeira 🌲", value=cost[1], inline=True)
+        embed.add_field(name="Ferro ⛏️", value=cost[2], inline=True)
+        embed.add_field(name="Runas 🧿", value=cost[3], inline=True)
         embed.add_field(name="Inventario", value="", inline=False)
-        embed.add_field(name="Nex ðŸ’°", value=user_data["nex"], inline=True)
-        embed.add_field(name="Madeira ðŸŒ²", value=user_data["wood"], inline=True)
-        embed.add_field(name="Ferro â›ï¸", value=user_data["iron"], inline=True)
-        embed.add_field(name="Runas ðŸ§¿", value=user_data["runes"], inline=True)
+        embed.add_field(name="Nex 💰", value=user_data["nex"], inline=True)
+        embed.add_field(name="Madeira 🌲", value=user_data["wood"], inline=True)
+        embed.add_field(name="Ferro ⛏️", value=user_data["iron"], inline=True)
+        embed.add_field(name="Runas 🧿", value=user_data["runes"], inline=True)
         
             
         return embed

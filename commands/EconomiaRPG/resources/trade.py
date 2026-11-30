@@ -20,11 +20,11 @@ class Trade(commands.Cog):
 
         self.resource_emojis = {
 
-            1: 'ðŸŒ²',  # Wood
+            1: '🌲',  # Wood
 
-            2: 'â›ï¸',  # Iron
+            2: '⛏️',  # Iron
 
-            3: 'ðŸ†'   # Nex
+            3: '🏆'   # Nex
 
         }
 

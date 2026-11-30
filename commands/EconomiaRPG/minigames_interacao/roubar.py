@@ -79,7 +79,7 @@ class Roubar(commands.Cog):
             success_chance += 0.05
         success_chance = max(0.2, min(success_chance, 0.55))
 
-        embed = discord.Embed(title="ðŸ•µï¸ Roubo", color=RPG_PRIMARY_COLOR)
+        embed = discord.Embed(title="🕵️ Roubo", color=RPG_PRIMARY_COLOR)
 
         if random.random() <= success_chance and transfer_wallet_nex(member.id, inte.user.id, steal_amount):
             updated_attacker = get_active_hero(inte.user.id)

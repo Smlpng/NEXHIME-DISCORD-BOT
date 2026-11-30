@@ -30,7 +30,7 @@ class Stats(commands.Cog):
                             attack, defense, magic, magic_resistance, weapon_name, armor_name):
         bank_balance = get_bank_balance(inte.user.id)
         zone_name = resolve_zone_name(data.get("zone_id"))
-        primate_race = data.get("race") or "Não definida"
+        origin = data.get("race") or "Não definida"
         tribe_name = data.get("tribe") or "Não definida"
         title_name = data.get("title") or "Sem título"
         created_at = self._format_timestamp(getattr(inte.user, "created_at", None))
@@ -48,7 +48,7 @@ class Stats(commands.Cog):
         )
         add_spacer(embed)
         embed.add_field(name="🛡️ Classe", value=class_name, inline=True)
-        embed.add_field(name="🧬 Espécie", value=primate_race, inline=True)
+        embed.add_field(name="🧬 Origem", value=origin, inline=True)
         embed.add_field(name="🏹 Tribo", value=tribe_name, inline=True)
         embed.add_field(name="🏷️ Título", value=title_name, inline=True)
         embed.add_field(name="🗺️ Local", value=zone_name, inline=False)
@@ -116,9 +116,9 @@ class Stats(commands.Cog):
         embed.add_field(
             name="Recursos",
             value=(
-                f"ðŸŒ² Madeira: {data['wood']}\n"
-                f"â›ï¸ Ferro: {data['iron']}\n"
-                f"ðŸ§¿ Runas: {data['runes']}"
+                f"🌲 Madeira: {data['wood']}\n"
+                f"⛏️ Ferro: {data['iron']}\n"
+                f"🧿 Runas: {data['runes']}"
             ),
             inline=False,
         )

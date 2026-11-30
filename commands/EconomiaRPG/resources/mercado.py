@@ -26,15 +26,15 @@ DB_PATH = Path("DataBase") / "rpg_market.json"
 
 RESOURCE_LABELS = {
 
-    "madeira": ("wood", "Madeira", "ðŸŒ²"),
+    "madeira": ("wood", "Madeira", "🌲"),
 
-    "wood": ("wood", "Madeira", "ðŸŒ²"),
+    "wood": ("wood", "Madeira", "🌲"),
 
-    "ferro": ("iron", "Ferro", "â›ï¸"),
+    "ferro": ("iron", "Ferro", "⛏️"),
 
-    "iron": ("iron", "Ferro", "â›ï¸"),
+    "iron": ("iron", "Ferro", "⛏️"),
 
-    "nex": ("nex", "Nex", "ðŸ’°"),
+    "nex": ("nex", "Nex", "💰"),
 
 }
 
