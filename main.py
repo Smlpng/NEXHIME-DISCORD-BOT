@@ -93,7 +93,7 @@ class MongoDiscordBot(commands.Bot):
     async def close(self):
         """Garante o encerramento correto do bot e da conexão com BD."""
         logger.info("Encerrando bot...")
-        db_manager.close()
+        await db_manager.close()
         await super().close()
 
 async def main():

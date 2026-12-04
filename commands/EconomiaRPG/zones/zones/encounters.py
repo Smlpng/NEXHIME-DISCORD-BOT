@@ -1,4 +1,4 @@
-import pandas as pd
+import csv
 import random
 from pathlib import Path
 from commands.EconomiaRPG.characters.enemies import enemy_dict
@@ -21,14 +21,23 @@ probabilities = [[]]
 bosses = [[]]
 
 for route in routes:
-    df = pd.read_csv(route)
-    df_list.append(df)
-    probabilities.append(df['Probability'].tolist())
-    bosses.append(df[df['Boss'] == True].to_dict(orient='records'))
+    with route.open(encoding="utf-8-sig", newline="") as csv_file:
+        rows = []
+        for row in csv.DictReader(csv_file):
+            row["ID"] = int(row["ID"])
+            row["Min-Level"] = int(row["Min-Level"])
+            row["Max-Level"] = int(row["Max-Level"])
+            row["Probability"] = float(row["Probability"])
+            row["Boss"] = row["Boss"].strip().casefold() == "true"
+            rows.append(row)
+
+    df_list.append(rows)
+    probabilities.append([row["Probability"] for row in rows])
+    bosses.append([row for row in rows if row["Boss"]])
     
 
 def get_enemy_from_zone(zone_id: int, bonus: float=None):
-    enemy_data = random.choices(df_list[zone_id].to_dict(orient='records'), weights=probabilities[zone_id], k=1)[0]
+    enemy_data = random.choices(df_list[zone_id], weights=probabilities[zone_id], k=1)[0]
     level = random.randint(enemy_data["Min-Level"], enemy_data["Max-Level"])
     if bonus:
         level = round(level * bonus)

@@ -1,6 +1,6 @@
 # 🤖 Bot de Discord com MongoDB Atlas
 
-Este projeto é um Bot de Discord modular desenvolvido em **Python** utilizando a biblioteca **`discord.py`** e conexão assíncrona ao **MongoDB Atlas** através do driver **`motor`**.
+Este projeto é um bot modular de Discord desenvolvido em **Python** com `discord.py`. Os comandos ficam em `commands/`; os dados do RPG são salvos em arquivos JSON locais. Há também uma conexão opcional ao MongoDB Atlas, gerenciada pelo driver assíncrono do PyMongo.
 
 ---
 
@@ -8,9 +8,9 @@ Este projeto é um Bot de Discord modular desenvolvido em **Python** utilizando 
 
 ```text
 .
-├── cogs/
-│   ├── general.py     # Comandos de informação, status e ping
-│   └── user_data.py   # Comandos com integração CRUD ao MongoDB Atlas
+├── commands/          # Comandos de RPG, entretenimento, utilidades e moderação
+├── DataBase/          # Dados e exemplos JSON
+├── assets/            # Imagens, fontes e modelos usados pelos comandos
 ├── .env               # Suas credenciais seguras (não enviar para o Git)
 ├── .env.example       # Modelo de arquivo de variáveis de ambiente
 ├── config.py          # Leitura e validação do .env
@@ -38,7 +38,7 @@ Este projeto é um Bot de Discord modular desenvolvido em **Python** utilizando 
 
 ---
 
-### 2. Configurar o MongoDB Atlas
+### 2. Configurar o MongoDB Atlas (opcional)
 
 1. Acesse o [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
 2. Crie um Cluster gratuito (Shared Tier M0).
@@ -56,20 +56,34 @@ Abra o arquivo `.env` gerado no projeto e insira seu Token do Discord e a URI do
 
 ```env
 DISCORD_TOKEN=seu_token_do_discord_aqui
-COMMAND_PREFIX=!
+COMMAND_PREFIX=n!
 
-MONGO_URI=mongodb+srv://seu_usuario:sua_senha@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+MONGO_URI=
 DB_NAME=discord_bot_db
 ```
+
+Preencha `MONGO_URI` somente se quiser habilitar a conexão opcional ao Atlas.
 
 ---
 
 ### 4. Instalar as Dependências
 
-Abra o terminal no diretório do projeto e execute:
+Use Python 3.12 ou superior. No terminal, dentro do diretório do projeto, crie e ative um ambiente virtual:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+```
+
+No Windows PowerShell, ative-o com:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Instale as dependências:
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 ---
@@ -86,17 +100,13 @@ python main.py
 
 ## 📌 Comandos Disponíveis
 
-| Comando | Descrição | Permissão |
-| :--- | :--- | :--- |
-| `!ping` | Exibe a latência do bot e testa o status de resposta do MongoDB Atlas | Qualquer usuário |
-| `!info` | Exibe detalhes sobre a arquitetura do bot | Qualquer usuário |
-| `!registrar` | Cadastra a conta do usuário no MongoDB Atlas com um bônus inicial | Qualquer usuário |
-| `!perfil [@usuario]` | Exibe o perfil e saldo de pontos cadastrado no MongoDB Atlas | Qualquer usuário |
-| `!adicionar_pontos @user N` | Adiciona `N` pontos à conta de um usuário no MongoDB Atlas | Administrador |
+Os comandos são carregados automaticamente de `commands/`. Use `n!help` (ou o prefixo definido em `COMMAND_PREFIX`) para ver os comandos disponíveis.
+
+O armazenamento principal do RPG é local, em JSON. A conexão MongoDB é opcional e não substitui esse armazenamento.
 
 ---
 
 ## 🛡️ Dicas de Boas Práticas
 
 - **Segurança**: Nunca compartilhe ou faça commit do seu arquivo `.env` contendo o Token do Discord ou a senha do MongoDB Atlas.
-- **Assincronismo**: O projeto utiliza `motor`, permitindo que operações no banco não travem as requisições de outros usuários no bot do Discord.
+- **Assincronismo**: A conexão opcional com MongoDB usa o cliente assíncrono oficial do PyMongo.

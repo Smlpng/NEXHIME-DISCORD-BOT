@@ -1,5 +1,5 @@
 import logging
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 import config
 
@@ -7,7 +7,7 @@ logger = logging.getLogger("discord_bot.database")
 
 class Database:
     def __init__(self):
-        self.client: AsyncIOMotorClient = None
+        self.client: AsyncMongoClient | None = None
         self.db = None
 
     async def connect(self):
@@ -19,7 +19,7 @@ class Database:
         try:
             logger.info("Conectando ao MongoDB Atlas...")
             # Define tempo limite de seleção de servidor para evitar travamentos longos
-            self.client = AsyncIOMotorClient(config.MONGO_URI, serverSelectionTimeoutMS=5000)
+            self.client = AsyncMongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000)
             
             # Sanitiza o nome do banco para evitar caracteres inválidos como '.' ou '/'
             raw_db_name = config.DB_NAME.strip().strip('"').strip("'")
@@ -37,19 +37,25 @@ class Database:
             return True
         except (ConnectionFailure, ServerSelectionTimeoutError) as e:
             logger.error(f"❌ Falha ao conectar ao MongoDB: {e}")
+            if self.client is not None:
+                await self.client.close()
             self.client = None
             self.db = None
             return False
         except Exception as e:
             logger.error(f"❌ Erro inesperado na conexão do MongoDB: {e}")
+            if self.client is not None:
+                await self.client.close()
             self.client = None
             self.db = None
             return False
 
-    def close(self):
+    async def close(self):
         """Fecha o cliente do MongoDB."""
         if self.client:
-            self.client.close()
+            await self.client.close()
+            self.client = None
+            self.db = None
             logger.info("Conexão com MongoDB encerrada.")
 
     def get_collection(self, collection_name: str):
